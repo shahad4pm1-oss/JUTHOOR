@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جذور | المجتمع</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+    <h1>
+        <span class="ar">جــــذور</span>
+        <span class="en">JUTHOOR</span> 
+    </h1>
+</div>
+    </header>
+
+    <nav id="navbar">
+        <ul class="nav-wrapper">
+            <li class="nav-left">
+                <a class="nav-link" href="index.html"><i class="bi bi-house-door"></i> الرئيسية</a>
+                <a class="nav-link" href="map.html"><i class="bi bi-geo-alt"></i> الخريطة</a>
+                <a class="nav-link active" href="community.html"><i class="bi bi-people"></i> المجتمع</a>
+                <a class="nav-link" href="learn.html"><i class="bi bi-book"></i> تثقف</a>
+                <a class="nav-link" href="AR.html"><i class="bi bi-camera"></i> الواقع المعزز</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="section" style="padding-top: 40px; padding-bottom: 20px;">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">مجتمع جذور</h2>
+            <p class="section-subtitle">ملتقى يجمعك بعبق التاريخ ومحبي التراث السعودي</p>
+        </div>
+    </section>
+
+    <!-- Community Grid -->
+    <section class="section" style="padding-top: 20px;">
+        <div class="container">
+            <div class="features">
+                <!-- Card 1: Tour Guides -->
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-route"></i></div>
+                    <h3>مرشدين سياحيين</h3>
+                    <p>احجز رحلتك القادمة مع مرشدين معتمدين لاكتشاف أسرار المواقع التاريخية.</p>
+                    <button class="cta" style="margin-top: 20px; padding: 10px 25px; font-size: 14px;">تواصل
+                        الآن</button>
+                </div>
+
+                <!-- Card 2: Experts & Historians -->
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-graduate"></i></div>
+                    <h3>خبراء ومؤرخين</h3>
+                    <p>استمتع بجلسات حوارية ونقاشات عميقة مع نخبة من أساتذة التاريخ والآثار.</p>
+                    <button class="cta" style="margin-top: 20px; padding: 10px 25px; font-size: 14px;">طلب
+                        استشارة</button>
+                </div>
+
+                <!-- Card 3: Heritage Enthusiasts -->
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h3>هواة التراث</h3>
+                    <p>انضم إلى مجموعات اهتمام وشارك تجاربك وصورك مع مجتمع من محبي التراث.</p>
+                    <button class="cta" style="margin-top: 20px; padding: 10px 25px; font-size: 14px;">انضمام</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Action -->
+    <!-- Accessibility Widget -->
+    <div class="accessibility-container">
+        <button id="accessToggle" class="access-toggle" title="سهولة الوصول">
+            <i class="fas fa-universal-access"></i>
+        </button>
+        <div id="accessMenu" class="access-menu">
+            <button class="access-item" onclick="readPage()">
+                <i class="fas fa-volume-up"></i>
+                <span>قارئ النصوص</span>
+            </button>
+            <button class="access-item" onclick="toggleContrast()">
+                <i class="fas fa-adjust"></i>
+                <span>تباين عالٍ</span>
+            </button>
+            <button class="access-item" onclick="toggleFontSize()">
+                <i class="fas fa-text-height"></i>
+                <span>تكبير الخط</span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-container">
+        <!-- Floating Toggle Button -->
+        <button id="chatToggle" class="chat-toggle">
+            <i class="fas fa-comments"></i>
+        </button>
+
+        <!-- Chat Window -->
+        <div id="chatWindow" class="chat-window hidden">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <i class="fas fa-comment-alt"></i>
+                    <div>
+                        <h4>مساعد جذور</h4>
+                        <span>متصل الآن</span>
+                    </div>
+                </div>
+                <button id="chatClose" class="chat-close">&times;</button>
+            </div>
+
+            <div class="chat-body" id="chatBody">
+                <!-- Welcome Message -->
+                <div class="message bot-message">
+                </div>
+                <div class="guide-contact">
+                    <div><i class="fas fa-phone"></i> +966 50 123 4567</div>
+                    <div><i class="fas fa-envelope"></i> ahmed.malki@guides.sa</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content-grid">
+                <div class="footer-brand">
+                    <img src="images/glogo.png">
+                    <h2>جــــذور <span>JUTHOOR</span></h2>
+                    <p>منصة تفاعلية تهدف لربط الجيل الحالي بتاريخ المملكة العربية السعودية العريق عبر تقنيات حديثة
+                        وتجارب تفاعلية.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-envelope"></i> juthoor.ksa@email.com</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +966 123 456 789</a></li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة © جذور 2026</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

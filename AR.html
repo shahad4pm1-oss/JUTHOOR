@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جذور | تجربة الواقع المعزز</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background: #000;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #ar-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .35);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .center-box,
+    .result-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 15;
+    }
+
+    /* BACK BUTTON */
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--primary-green);
+      color: #fff;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 30;
+      transition: .3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,.3);
+    }
+
+    .back-btn:hover {
+      background: #005026;
+      transform: scale(1.05);
+    }
+
+    .center-box {
+      background: #FDFBF7;
+      color: var(--text-dark);
+      padding: 23px;
+      border-radius: 22px;
+      width: 85%;
+      max-width: 460px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+      border: 2px solid var(--primary-green);
+    }
+
+    .center-box h3 {
+      color: var(--primary-green);
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .center-box p {
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .center-box .warn {
+      padding: 12px;
+      background: rgba(140,109,70,0.1);
+      border-radius: 12px;
+      font-size: 14px;
+      color: #8c6d46;
+    }
+
+    .main-btn,
+    .audio-btn {
+      margin-top: 25px;
+      background: var(--primary-green);
+      color: #fff;
+      border: none;
+      padding: 12px 35px;
+      border-radius: 30px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: .3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,.2);
+    }
+
+    .main-btn:hover,
+    .audio-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,0,0,.3);
+      background: #005026;
+    }
+
+    .scanning {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(1,74,36,.9);
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-size: 18px;
+      display: none;
+      z-index: 15;
+      border: 2px solid white;
+    }
+
+    .scan-frame {
+      position: absolute;
+      inset: 20%;
+      border: 3px dashed var(--primary-green);
+      border-radius: 30px;
+      display: none;
+      animation: pulse 1.5s infinite;
+      box-shadow: 0 0 20px rgba(0,108,53,.3);
+    }
+
+    @keyframes pulse {
+      0% { opacity:.3 }
+      50% { opacity:1 }
+      100% { opacity:.3 }
+    }
+
+    .result-box {
+      background: #FDFBF7;
+      color: var(--text-dark);
+      padding: 30px;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      display: none;
+      box-shadow: 0 10px 40px rgba(0,0,0,.5);
+      border-top: 5px solid var(--primary-green);
+    }
+
+    .result-box h4 {
+      color: var(--primary-green);
+      margin-bottom: 10px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="ar-screen">
+    <video id="camera" autoplay playsinline></video>
+
+    <!-- Back Button -->
+    <button class="back-btn" onclick="goBack()">رجوع</button>
+
+    <!-- Intro Box -->
+    <div class="center-box" id="introBox">
+      <i class="bi bi-camera" style="font-size:40px;color:var(--primary-green);margin-bottom:10px;display:block;"></i>
+      <h3>تجربة الواقع المعزز</h3>
+      <p>
+        وجّه الكاميرا نحو الأثر التاريخي وسيقوم النظام بالتعرف عليه تلقائياً
+        ويعرض لك أهم معلوماته نصيًا وصوتيًا.
+      </p>
+      <div class="warn">
+        <i class="bi bi-exclamation-circle"></i>
+        تنبيه: تأكد من وجود إضاءة جيدة ووجّه الكاميرا
+        بثبات نحو الأثر للحصول على أفضل تجربة.
+      </div>
+      <button class="main-btn" onclick="startScan()">ابدأ المسح</button>
+    </div>
+
+    <!-- Scanning -->
+    <div class="scanning" id="scanningText">🔴 الواقع المعزز نشط</div>
+    <div class="scan-frame" id="scanFrame"></div>
+
+    <!-- Result -->
+    <div class="result-box" id="resultBox">
+      <h4>مسجد التوبة – تبوك</h4>
+      <p>
+        يُعد مسجد التوبة من أقدم المساجد التاريخية في المملكة
+        العربية السعودية، ويعود تاريخه إلى عهد النبي ﷺ
+        أثناء غزوة تبوك. يتميز المسجد بقيمته الدينية
+        والتاريخية، ويُعد شاهدًا على مرحلة مهمة من التاريخ الإسلامي.
+      </p>
+      <button class="audio-btn" onclick="playAudio()">
+        <i class="bi bi-volume-up"></i> استمع للوصف الصوتي
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    let stream;
+
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(s => {
+        stream = s;
+        document.getElementById('camera').srcObject = s;
+      });
+
+    function startScan() {
+      document.getElementById('introBox').style.display = 'none';
+      document.getElementById('scanningText').style.display = 'block';
+      document.getElementById('scanFrame').style.display = 'block';
+
+      setTimeout(() => {
+        document.getElementById('scanningText').style.display = 'none';
+        document.getElementById('scanFrame').style.display = 'none';
+        document.getElementById('resultBox').style.display = 'block';
+      }, 2500);
+    }
+
+    function playAudio() {
+      const text = `
+مسجد التوبة في مدينة تبوك هو أحد المعالم الإسلامية
+التاريخية البارزة في المملكة العربية السعودية،
+ويُعد شاهدًا على مرحلة مهمة من التاريخ الإسلامي.
+`;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ar-SA';
+      speechSynthesis.speak(u);
+    }
+
+    function goBack() {
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+      }
+      history.back();
+    }
+  </script>
+
+</body>
+</html>
